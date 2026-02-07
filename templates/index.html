@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Classifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>AI Resume <span>Classifier</span></h1>
+            <p>Paste your resume text below for instant AI-powered categorization.</p>
+        </header>
+
+        <main>
+            <div class="card glass">
+                <div class="input-group">
+                    <label for="resume-input">Resume Content</label>
+                    <textarea id="resume-input" placeholder="Paste resume text here..." rows="10"></textarea>
+                </div>
+                
+                <button id="classify-btn" class="btn-primary">
+                    <span class="btn-text">Classify Resume</span>
+                    <span class="loader hidden"></span>
+                </button>
+            </div>
+
+            <div id="result-card" class="card glass result-card hidden">
+                <h3>Classification Result</h3>
+                <div class="result-content">
+                    <div class="category-badge">
+                        <span id="predicted-category">Data Science</span>
+                    </div>
+                    <div class="confidence-bar-container">
+                        <div class="label">Confidence Score</div>
+                        <div class="bar-bg">
+                            <div id="confidence-bar" class="bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <div id="confidence-text" class="confidence-val">0%</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by RNN & TensorFlow</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

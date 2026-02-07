@@ -1,0 +1,9 @@
+tensorflow
+pandas
+numpy
+scikit-learn
+flask
+nltk
+matplotlib
+seaborn
+flask-cors
